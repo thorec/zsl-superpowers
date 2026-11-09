@@ -60,6 +60,8 @@ A few patterns produce most false-positive review comments. Apply these before f
 
 Before writing findings, launch six parallel sub-agents — each gets the diff and one job. Issue all six Agent calls in a single message so they run concurrently.
 
+Pass `model: "sonnet"` on each of the six Agent calls. Each lens is a narrow, mechanical check, so it does not need Opus; the confidence scoring and final review below stay on this session's model.
+
 1. **CLAUDE.md compliance** — Read root `CLAUDE.md` and any `CLAUDE.md` in modified directories. Audit changes against codified rules. Skip rules that are about code generation but not review.
 2. **Shallow bug scan** — Read the diff only (no extra context). Surface obvious bugs in the changes themselves. Ignore nitpicks.
 3. **Git history** — Run `git blame` / `git log` on modified hunks. Flag bugs visible only in historical context ("this line was added in PR #X to handle Y; the new change breaks that").

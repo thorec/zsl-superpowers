@@ -4,6 +4,15 @@ For the full commit history, see
 [github.com/ZunoSmartLabs/zsl-superpowers/commits/main](https://github.com/ZunoSmartLabs/zsl-superpowers/commits/main).
 This page summarises the user-facing changes per plugin version.
 
+## 2.3.1
+
+`/code-review` **runs its six parallel lens sub-agents on Sonnet instead of the
+session model.** The lenses (CLAUDE.md compliance, shallow bug scan, git history,
+prior PR comments, inline comments, spec alignment) are narrow checks; confidence
+scoring and the final review still run on the skill's own model (Opus). Because
+`/tdd` and `/tdd-parallel` run `/code-review` per slice, this cuts the cost of
+every TDD fan-out. Slice agents themselves are unchanged.
+
 ## 2.3.0
 
 `/timesheet` now **reads as a consultant's day and lands it in Harvest: grouped by
