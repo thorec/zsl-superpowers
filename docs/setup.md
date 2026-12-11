@@ -49,7 +49,7 @@ The ship style controls what `/zsl:tdd` does at step 6 ("Ship it"). It's indepen
 
 | Ship style | What `/zsl:tdd` does at ship | Sub-task closure | Compatible trackers |
 |---|---|---|---|
-| **`PR-style`** | Pushes the slice branch and opens a PR via `gh pr create` | `Closes #<n>` in the PR body | GitHub, GitLab |
+| **`PR-style`** | Pushes the slice branch and opens a PR (`gh pr create`) or merge request (`glab mr create`) per `docs/agents/issue-tracker.md` | `Closes #<n>` in the body (`Closes group/project#<n>` across GitLab projects) | GitHub, GitLab |
 | **`direct-push`** | Pushes the slice branch; you merge it by hand | `Closes #<n>` in the **commit body** | GitHub, GitLab |
 | **Local-markdown** | Flips `Status:` to `shipped` and `git mv`s the issue file into `issues/_done/` in the slice's commit | Folder move is the close. Prompts to archive the feature folder if `issues/` is empty | Local-markdown tracker only |
 

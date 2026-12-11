@@ -61,3 +61,7 @@ Move the file from `issues/<NN>-<slug>.md` to `issues/_done/<NN>-<slug>.md`. Kee
 ## When a skill says "close the feature"
 
 Move the entire feature directory from `.scratch/<NNN>-<feature-slug>/` to `.scratch/_done/<YYYYMMDD>-<NNN>-<feature-slug>/`, using today's date as the prefix (`$(date +%Y%m%d)`). Preserve its internal layout exactly — do not flatten `issues/_done/` or rewrite anything. A feature is typically closed once all its issues are in `issues/_done/`, but the maintainer may also archive a feature that was abandoned; the move is the signal either way. After the move, looking up a path under `.scratch/<NNN>-<feature-slug>/...` should fall through to `.scratch/_done/*-<NNN>-<feature-slug>/...` — the date prefix is unknown at lookup time, but the glob resolves it. The feature number stays embedded throughout, so number-based lookup keeps working.
+
+## Change requests
+
+This tracker holds issues only. Change requests (pull or merge requests) go to the code host of `origin`: follow the **Change requests** table of `issue-tracker-github.md` when `origin` is on GitHub, or of `issue-tracker-gitlab.md` when it is on GitLab. Write that table into this file at setup time so skills find the commands here.

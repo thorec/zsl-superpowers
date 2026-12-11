@@ -4,6 +4,38 @@ For the full commit history, see
 [github.com/ZunoSmartLabs/zsl-superpowers/commits/main](https://github.com/ZunoSmartLabs/zsl-superpowers/commits/main).
 This page summarises the user-facing changes per plugin version.
 
+## 2.4.0
+
+**Pull and merge requests now work the same on GitHub and GitLab.** Skills no
+longer call `gh pr` / `gh api` themselves; they name an operation from a new
+**Change requests** table in `docs/agents/issue-tracker.md`, and each tracker's
+seed fills in the commands (`gh` for GitHub, `glab` for GitLab).
+
+- **Adapter table.** `issue-tracker-github.md` and `issue-tracker-gitlab.md` gain
+  the operations open, find the open one for a branch, list, search by touched
+  files, check out, CI status, merge, closing keyword, list sub-issues and link
+  a sub-issue. The local and hybrid seeds point at the code host's table.
+- **Skills switched to the table:** `/commit-push-pr`, `/tdd-parallel` (step 4c
+  opens a merge request on GitLab, with full-reference closing keywords),
+  `/code-review` (prior-review lens), `/verify-coverage` and `/to-issues`
+  (sub-issue linking), `/git-branch` (GitLab issue URLs), the PR ship style
+  (now "pull request / merge request") and the direct ship style.
+- **GitLab sub-issues.** GitLab Free has no issue hierarchy: children get a
+  `relates_to` link to the parent (also across projects) next to the
+  `## Parent` reference, and the parent is closed explicitly.
+- **Overnight loop stays GitHub-only**, now stated at the top of
+  `/afk-fanout` and `/morning-review`.
+- **Guard.** `make lint` runs `scripts/check_forge_calls.py`, which fails when a
+  shared skill line calls `gh pr` / `gh issue` / `gh api` without the GitLab
+  equivalent or a GitHub-only marker.
+
+### Upgrading from 2.3
+
+Re-run `/setup-zsl-superpowers` in each repository, or copy the **Change
+requests** section from the matching seed (`issue-tracker-github.md` or
+`issue-tracker-gitlab.md`) into its `docs/agents/issue-tracker.md`. Without it,
+skills infer `gh` or `glab` from `origin`.
+
 ## 2.3.0
 
 `/timesheet` now **reads as a consultant's day and lands it in Harvest: grouped by

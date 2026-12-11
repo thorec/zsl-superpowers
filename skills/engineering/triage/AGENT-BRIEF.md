@@ -27,7 +27,7 @@ Describe **what** the system should do, not **how** to implement it. The agent w
 
 The agent needs to know when it's done. Every agent brief must have concrete, testable acceptance criteria. Each criterion should be independently verifiable.
 
-- **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
+- **Good:** "Running `gh issue list --label needs-triage` (GitHub) or `glab issue list --label needs-triage` (GitLab) returns issues that have been through initial classification"
 - **Bad:** "Triage should work correctly"
 
 ### Explicit scope boundaries
@@ -39,7 +39,7 @@ State what is out of scope. This prevents the agent from gold-plating or making 
 Every brief carries a `verify-after:` line that tells the post-PR pipeline how this slice should be validated once its PR opens. `/afk-fanout` surfaces it as the per-PRD `verify-after` mix when you pick what to run overnight; `/morning-review` reads it to decide whether to walk you through `/verify` against your local dev env before merge. Pick exactly one:
 
 - **`verify-after: ci`** — CI signals (lint + types + tests + the per-slice and integration `/code-review --auto` + the `/verify-coverage --auto` receipt) are sufficient. The morning reviewer skims the diff and merges. Default for pure business-logic slices that don't touch system boundaries.
-- **`verify-after: local-run`** — needs a human to `gh pr checkout` and run `/verify` against the local dev env before merge. Use for slices that touch external APIs, auth flows, payment, migrations, or anything where CI-green doesn't mean works-against-real-services.
+- **`verify-after: local-run`** — needs a human to check out the PR/MR (`gh pr checkout` / `glab mr checkout`) and run `/verify` against the local dev env before merge. Use for slices that touch external APIs, auth flows, payment, migrations, or anything where CI-green doesn't mean works-against-real-services.
 - **`verify-after: staging`** — needs a human to deploy to staging and smoke-test before merge. Reserved for slices where local dev env can't faithfully simulate the deployed environment (real infrastructure, third-party webhook callbacks, region-specific behaviour).
 
 The field is set by `/triage` when moving a slice to `ready-for-agent`. The triage step should default to `ci` and only escalate when there's a concrete reason — over-tagging `local-run` or `staging` defeats the point of unattended overnight runs.

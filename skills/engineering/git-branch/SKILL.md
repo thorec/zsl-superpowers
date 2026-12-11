@@ -29,10 +29,11 @@ Branch names without one of these prefixes will NOT trigger the auto-PR workflow
      - Docs, dependencies, cleanup, deletions of unused code → `chore/`
      - Rename, restructure, extract, inline (no behavior change) → `refactor/`
      - Per-developer sandbox branches → `env/`
-   - **Extract a GitHub issue ID** if the prompt references one. Match any of:
-     - A full issue URL: `https://github.com/<org>/<repo>/issues/<N>`
+   - **Extract an issue ID** if the prompt references one. Match any of:
+     - A full GitHub issue URL: `https://github.com/<org>/<repo>/issues/<N>`
+     - A full GitLab issue URL: `https://<gitlab-host>/<group>/<project>/-/issues/<N>` or `.../-/work_items/<N>`
      - A shorthand reference: `#<N>` or `issue <N>` / `issue #<N>` / `gh-<N>`
-     For the URL form, fetch the issue title with `gh issue view <N> --repo <org>/<repo> --json title -q .title` and use it (slugified) as the description if the user didn't also provide their own wording. For shorthand without a repo, assume the current working directory's repo.
+     For the URL form, fetch the issue title with `gh issue view <N> --repo <org>/<repo> --json title -q .title` (GitHub) or `glab issue view <N> -R <group>/<project> -F json` → `.title` (GitLab) and use it (slugified) as the description if the user didn't also provide their own wording. For shorthand without a repo, assume the current working directory's repo.
 
 2. **Build a slug** from the description:
    - Lowercase
@@ -77,7 +78,7 @@ Assistant: Proposes `feature/add-cognito-group-support` — "feature" because it
 
 <example>
 User: `/git-branch fix https://github.com/Thundergrid149/tg-ops-portal/issues/22`
-Assistant: Extracts issue number `22` from the URL, fetches the issue title via `gh issue view 22 --repo Thundergrid149/tg-ops-portal --json title -q .title` (e.g. "Get CPMS broker working in preview environments"), picks `feature/` based on the issue content, and proposes `feature/22-broker-working-in-preview`. Asks for confirmation, then creates the branch.
+Assistant: Extracts issue number `22` from the URL, fetches the issue title from GitHub via `gh issue view 22 --repo Thundergrid149/tg-ops-portal --json title -q .title` (e.g. "Get CPMS broker working in preview environments"), picks `feature/` based on the issue content, and proposes `feature/22-broker-working-in-preview`. Asks for confirmation, then creates the branch.
 </example>
 
 <example>

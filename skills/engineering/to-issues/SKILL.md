@@ -140,14 +140,12 @@ Or "None - can start immediately" if no blockers.
 
 If a parent issue exists and the tracker supports sub-issues, link each child to the parent so the parent auto-closes when all children close.
 
-- **GitHub**: use the `addSubIssue` GraphQL mutation. Fetch parent and child node IDs first, then link (replace `OWNER`, `REPO`, `PARENT`, `CHILD`):
-  ```bash
-  PARENT_ID=$(gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){issue(number:PARENT){id}}}' -q .data.repository.issue.id)
-  CHILD_ID=$(gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){issue(number:CHILD){id}}}' -q .data.repository.issue.id)
-  gh api graphql -f query='mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){subIssue{number}}}' -f p="$PARENT_ID" -f c="$CHILD_ID"
-  ```
+Use the **Link a sub-issue** operation of the **Change requests** table in `docs/agents/issue-tracker.md`:
+
+- **GitHub**: GraphQL `addSubIssue` (the table has the exact commands). The parent auto-closes when its last child closes.
+- **GitLab**: a `relates_to` issue link from each child to the parent (works across projects); the `## Parent` reference stays. GitLab Free has no issue hierarchy, so the parent does not auto-close.
 - **Linear**: set `parentId` on each child when creating it.
-- **GitLab / local files / unsupported trackers**: skip; the `## Parent` text reference is the only link.
+- **Local files / unsupported trackers**: skip; the `## Parent` text reference is the only link.
 
 Do NOT close the parent or modify its body. The only allowed parent changes are adding sub-issue links and updating the state label as described in step 7.
 

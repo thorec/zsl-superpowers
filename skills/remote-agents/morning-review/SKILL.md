@@ -5,6 +5,8 @@ description: Walk a human through the overnight artifacts the /afk-worker routin
 
 # Morning Review
 
+> **GitHub only.** The overnight loop runs in claude.ai remote sessions that clone from GitHub with a GitHub token, and reads PRs with `gh`. GitLab repositories use the local loop (`/tdd`, `/tdd-parallel`) instead.
+
 Walk through what the scheduled `/afk-worker` sessions produced: integration PRs that need a human's eyes before merge, halted slices that need re-triage, and scheduled PRDs that produced nothing (throttled, never fired, or stuck on a dirty tree). `/afk-fanout` wrote a manifest and each `/afk-worker` wrote a per-PRD entry — both on the shared `afk-runs` ledger branch. This skill **reconciles** that ledger back into the canonical `.scratch/` tracker (claim flips and halt RCAs ran in isolated worker clones and can't reach `main` any other way), then drives the morning sweep across every un-reconciled run.
 
 ## Why this exists

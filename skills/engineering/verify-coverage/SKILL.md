@@ -292,18 +292,14 @@ per `docs/agents/issue-tracker.md`:
     wrong) test green; a subsequent verify-coverage round will either
     declare the story covered or surface the inconsistency. The
     circuit breakers in `/tdd-parallel` cap the worst case.
-- **Link as a sub-issue of the PRD** using the same mechanism
-  `/to-issues` uses, so the PRD stays the tracking container and does
-  not spuriously auto-close while gaps are open:
-
-  ```bash
-  PARENT_ID=$(gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){issue(number:PARENT){id}}}' -q .data.repository.issue.id)
-  CHILD_ID=$(gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){issue(number:CHILD){id}}}' -q .data.repository.issue.id)
-  gh api graphql -f query='mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){subIssue{number}}}' -f p="$PARENT_ID" -f c="$CHILD_ID"
-  ```
-
-  Linear: set `parentId`. GitLab / local-markdown / unsupported: the
-  `## Parent` text reference is the only link.
+- **Link as a sub-issue of the PRD** with the **Link a sub-issue**
+  operation of the **Change requests** table in
+  `docs/agents/issue-tracker.md` — the same mechanism `/to-issues`
+  uses — so the PRD stays the tracking container and does not
+  spuriously auto-close while gaps are open. GitHub: GraphQL
+  `addSubIssue`. GitLab: a `relates_to` issue link plus the
+  `## Parent` reference. Linear: set `parentId`. Local-markdown /
+  unsupported: the `## Parent` text reference is the only link.
 
 <issue-template>
 ## Parent

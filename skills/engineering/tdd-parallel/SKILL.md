@@ -358,14 +358,7 @@ Halts in 4b leave the PRD branch with the latest verified state (gaps filed, qua
    ```
    Surface errors verbatim and stop on failure. Never `--force`, never `--no-verify`. (Same safety rails `/commit-push-pr` enforces — same rules, inlined here because `/tdd-parallel` needs its own structured PR template that `/commit-push-pr` doesn't produce.)
 
-3. **Open the PR** with the structured integration template:
-
-   ```
-   gh pr create \
-     --title "<title>" \
-     --base main \
-     --body "<see template>"
-   ```
+3. **Open the PR** with the structured integration template, using the **Open** operation of the **Change requests** table in `docs/agents/issue-tracker.md` (GitHub: `gh pr create --base main --title "<title>" --body-file <file>`; GitLab: `glab mr create --target-branch main --title "<title>" --description "$(cat <file>)" --yes`). Write the body to a file first.
 
    Title is `<parent-title> (#<parent-num>)` on a full run (`deferred=0`), and `[partial] <parent-title> (#<parent-num>)` when `deferred>0`. The `[partial]` marker is the at-a-glance signal that the PRD stays open after this PR merges.
 
@@ -415,6 +408,8 @@ Halts in 4b leave the PRD branch with the latest verified state (gaps filed, qua
 
    ## Closes
 
+   Use the tracker's closing keyword from the **Change requests** table: `Closes #<n>` on GitHub, `Closes <group>/<project>#<n>` on GitLab (required for sub-issues in another project; GitLab does not auto-close the parent, so on a full run close it explicitly after the merge).
+
    On a **full run** (`deferred=0`) — closes the parent and every merged sub-issue:
 
    ```
@@ -437,7 +432,7 @@ Halts in 4b leave the PRD branch with the latest verified state (gaps filed, qua
    <On a partial run, append: " — partial run, <N> slice(s) deferred behind open [HITL] gate(s); PRD left open.">
    ```
 
-   If `gh pr create` fails because a PR for this branch already exists (e.g. a prior halted run pushed and opened it), fall back to `gh pr view --json url -q .url` and report the existing PR URL. If the repo has an auto-PR workflow (`.github/workflows/auto-pr.yml`) and the push already created the PR, skip `gh pr create` and resolve the URL the same way.
+   If opening fails because a PR for this branch already exists (e.g. a prior halted run pushed and opened it), use the table's **Find the open one for a branch** operation and report the existing URL. If the repo has an auto-PR workflow (`.github/workflows/auto-pr.yml`) and the push already created the PR, skip opening and resolve the URL the same way.
 
 4. **Project board update** (if `docs/agents/project-board.md` exists). Bulk-move every merged sub-issue's project card (including the auto-filed gap issues from 4b) from "In progress" to the option mapped to "PR opened" (typically `In review`) via `updateProjectV2ItemFieldValue`. On a **full run**, also move the parent's card. On a **partial run** (`deferred>0`), **leave the parent's card where it is** (`In progress` / `tracking`) — the parent stays open and is still a tracking container. Use the same lookup-then-update procedure documented in `triage/SKILL.md` step 6. **This step is mandatory when the file exists — do not treat it as optional.** If an individual update fails, log the failure and continue with the rest of the items; only abort if every update fails (that would indicate a credential or project-id problem worth surfacing).
 
