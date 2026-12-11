@@ -6,7 +6,7 @@ Changes go straight to the default branch — no pull request workflow.
 
 - Pull latest before committing.
 - Commit and push to the default branch.
-- Close the related issue explicitly with a reference to the commit (`gh issue close <num> --comment "<sha>"` for GitHub; equivalent for other trackers). If the issue is a sub-issue, closing it lets the parent auto-close once its last child closes.
+- Close the related issue explicitly with a reference to the commit (`gh issue close <num> --comment "<sha>"` for GitHub; `glab issue note <num> --message "<sha>"` then `glab issue close <num>` for GitLab; equivalent for other trackers). If the issue is a sub-issue, closing it lets the parent auto-close once its last child closes.
 - Confirm the commit message with the user before pushing.
 
 ## When a skill says "ship the change"

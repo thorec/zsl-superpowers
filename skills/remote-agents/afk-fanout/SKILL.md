@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # AFK Fanout
 
+> **GitHub only.** The overnight loop runs in claude.ai remote sessions that clone from GitHub with a GitHub token, and reads PRs with `gh`. GitLab repositories use the local loop (`/tdd`, `/tdd-parallel`) instead.
+
 Interactive overnight scheduler. Run it yourself in a local Claude Code session in the evening: it shows you the queue of actionable PRDs, you pick which ones to run overnight and in what priority, and it schedules **one dedicated remote session per PRD** — fixed 2h apart — each running `/afk-worker` to drive `/tdd-parallel` against a single PRD in its own clone. In the morning you walk the resulting PRs and halts via `/morning-review`.
 
 This is **not** an unattended cron job. The human is the dispatcher: judgment about *which* PRDs are worth overnight budget goes in here, once, interactively. The autonomy lives downstream in each scheduled `/afk-worker` remote session.

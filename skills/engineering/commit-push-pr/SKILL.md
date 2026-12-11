@@ -1,6 +1,6 @@
 ---
 name: commit-push-pr
-description: Commit session changes, push the branch, and open a PR — in one shot. Refuses to run on the repo's default branch (main/master) so the PR step can't fail. Delegates the commit step to `/zsl:commit`, then pushes with `-u`, then opens the PR via `gh`. Use when user wants to ship a feature branch end-to-end, says "/commit-push-pr", or asks to commit, push, and open a PR.
+description: Commit session changes, push the branch, and open a PR — in one shot. Refuses to run on the repo's default branch (main/master) so the PR step can't fail. Delegates the commit step to `/zsl:commit`, then pushes with `-u`, then opens the pull or merge request with the command `docs/agents/issue-tracker.md` names (`gh` on GitHub, `glab` on GitLab). Use when user wants to ship a feature branch end-to-end, says "/commit-push-pr", or asks to commit, push, and open a PR.
 disable-model-invocation: true
 ---
 
@@ -36,15 +36,12 @@ If the working tree is clean *and* the branch has no unpushed commits, also stop
 
    If push fails (non-fast-forward, hook reject, auth), surface the error verbatim and stop. **Never `--force`. Never `--no-verify`.**
 
-4. **Open the PR.**
-   ```bash
-   gh pr create --title "<title>" --body "<body>"
-   ```
+4. **Open the PR** with the **Open** operation of the **Change requests** table in `docs/agents/issue-tracker.md` (`gh pr create` on GitHub, `glab mr create` on GitLab). Without that table, infer from `origin`: `github.com` → `gh`, a GitLab host → `glab`.
    - **Title**: derive from the branch name (strip the `feature/`/`fix/`/etc. prefix, replace hyphens with spaces, sentence-case) or the latest commit subject, whichever reads better. Keep under 72 chars.
    - **Body**: short *why* summary (1–3 bullets) plus a `## Test plan` checklist. Multi-line via heredoc. If `.github/pull_request_template.md` exists, follow its shape.
    - **No Claude attribution.** No `🤖 Generated with…`, no `Co-Authored-By:`. Same rule as `/zsl:commit`.
-   - If a PR for this branch already exists, `gh pr create` fails; fall back to `gh pr view --json url -q .url` and report the existing PR URL.
-   - If the repo has an auto-PR workflow (`.github/workflows/auto-pr.yml`) and the push already created the PR, skip the `gh pr create` and just resolve the URL.
+   - If a PR for this branch already exists, the open command fails; use the table's **Find the open one for a branch** operation and report the existing URL.
+   - If the repo has an auto-PR workflow (`.github/workflows/auto-pr.yml`) and the push already created the PR, skip opening and just resolve the URL the same way.
 
 5. **Report.** One line: PR URL. Done.
 
@@ -52,7 +49,7 @@ If the working tree is clean *and* the branch has no unpushed commits, also stop
 
 - **Never force-push.** If the remote rejects, stop and let the user resolve.
 - **Never `--no-verify`.** Pre-push hooks exist for a reason — fix the issue, re-run.
-- **Don't open against a release branch by accident.** `gh pr create` defaults to the repo's base; if that's `main` but the user's flow uses `develop` or a release branch, ask before opening.
+- **Don't open against a release branch by accident.** The open command defaults to the repo's base; if that's `main` but the user's flow uses `develop` or a release branch, ask before opening.
 - **Don't re-litigate the commit grouping.** `/zsl:commit` owns that decision.
 
 ## When to use a different skill

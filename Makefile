@@ -2,8 +2,10 @@
 
 lint:
 	uvx ruff check .
+	python3 scripts/check_forge_calls.py
 	uvx basedpyright skills/productivity/timesheet/scripts/digest_sessions.py \
-		skills/productivity/writing-great-skills/scripts/check-description-length.py
+		skills/productivity/writing-great-skills/scripts/check-description-length.py \
+		scripts/check_forge_calls.py
 
 format:
 	uvx ruff format .
@@ -11,7 +13,7 @@ format:
 # Tests for the deterministic-gate scripts bundled under skills/**/scripts/.
 # Python scripts via pytest; shell scripts via their own assertion runners.
 test:
-	uvx --with pytest pytest skills -q
+	uvx --with pytest pytest skills scripts/tests -q
 	bash skills/engineering/setup-zsl-superpowers/scripts/tests/test_set_status_options.sh
 	bash skills/engineering/tdd-parallel/scripts/tests/test_preflight.sh
 	bash skills/remote-agents/afk-fanout/scripts/tests/test_write_afk_entry.sh

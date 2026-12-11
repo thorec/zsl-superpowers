@@ -112,3 +112,7 @@ Move `.scratch/<NNN>-<feature-slug>/` →
 `$(date +%Y%m%d)`), preserving internal layout exactly. Close any still-open
 mirror issues. The feature number stays embedded, so number-based lookup keeps
 working across the active/archive split.
+
+## Change requests (pull requests)
+
+The mirror lives on GitHub, so change requests are GitHub pull requests: use the **Change requests** table of `issue-tracker-github.md` (written into this file at setup time). The closing keyword closes the **mirror** issue (`Closes #<github: number>`); the `.scratch` file is closed by moving it to `_done/`.

@@ -78,7 +78,7 @@ Confirm the layout:
 
 > Explainer: When a skill like `tdd` finishes a change, it needs to know how to get that change to the default branch. Team projects almost always go through pull requests; solo projects often push direct. This affects whether the skill creates a feature branch, opens a PR with a closing keyword, or commits straight to the default branch and closes the issue explicitly.
 
-- **Pull request** — every change goes through a PR. Skills create a feature branch, push, and open a PR with `Closes #<issue>` in the body. The human merges.
+- **Pull request** — every change goes through a PR (a merge request on GitLab). Skills create a feature branch, push, and open a PR with `Closes #<issue>` in the body. The human merges.
 - **Direct push** — changes go straight to the default branch. Skills commit, push, and close the related issue explicitly.
 
 Default: pull request, unless the user specifies otherwise.
